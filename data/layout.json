@@ -312,26 +312,29 @@
     "shirt": [
       {"section":"9. UNDERGARMENTS", "items": [
         {"name":"Gloves"},
-        {"name":"Shirt Cuffs."},
-        {"name":"Sentries Wool Tunic","group":"cw-wool"},
-        {"name":"[LR2] Watchman's Wool Tunic","group":"cw-wool","default":true},
+        {"name":"Sentries Wool Tunic","group":"cw-wool","default":true},
+        {"name":"[LR2] Watchman's Wool Tunic","group":"cw-wool"},
         {"name":"[LR3] Senior Watchman's Wool Tunic","group":"cw-wool"},
-        {"name":"Yellow Strings","group":"cw-strings","default":true},
         {"name":"Red Strings","group":"cw-strings"},
+        {"name":"Yellow Strings","group":"cw-strings","default":true},
         {"name":"Blue Rolled Sleeves"},
         {"name":"Rolled Sleeves Wool Tunic"},
-        {"name":"Yellow Strings (For Rolled Sleeves)","group":"cw-rolledstrings"},
-        {"name":"Red Strings (For Rolled Sleeves)","group":"cw-rolledstrings"}
+        {"name":"Red Strings (For Rolled Sleeves)","group":"cw-rolledstrings"},
+        {"name":"Yellow Strings (For Rolled Sleeves)","group":"cw-rolledstrings"}
       ]},
       {"section":"9. LESSER ARMOR", "items": [
         {"name":"[MR3] Full Maille Sleeves"},
+        {"name":"Red Strings (For Maille Sleeves)","group":"cw-maillestrings"},
+        {"name":"Yellow Strings (For Maille Sleeves)","group":"cw-maillestrings"},
+        {"name":"[MR3] Maille Mitts","group":"cw-mitts"},
+        {"name":"[MR3] Maille Mitts (For just the gauntlets)","group":"cw-mitts"},
         {"name":"[MR1] Dendra Panoply Vambracers","plate":2},
         {"name":"[HR1] Dendra Panoply Rebracers","plate":2},
         {"name":"[MR3] Dendra Panoply Gauntlets","plate":2}
       ]},
       {"section":"8. LINEN TUNICS", "items": [
         {"name":"Plain Linen Tunic","group":"cw-linen"},
-        {"name":"Red Banded Linen Tunic","group":"cw-linen","default":true},
+        {"name":"Red Banded Tunic","group":"cw-linen","default":true},
         {"name":"Ruriksfield Precinct Tunic+","group":"cw-linen"},
         {"name":"Westharbor Precinct Tunic+","group":"cw-linen"},
         {"name":"Candlewick Precinct Tunic+","group":"cw-linen"},
@@ -339,40 +342,49 @@
         {"name":"Leothric Square Precinct Tunic+","group":"cw-linen"}
       ]},
       {"section":"7. UPPER ARMOR", "items": [
-        {"name":"[LR3] Brown Shoulder Tassels","group":"cw-shtassels"},
-        {"name":"[LR3] Brown Shoulder Pturges","group":"cw-shpteruges"},
-        {"name":"[MR3] Pale Red Shoulder Tassels","group":"cw-shtassels"},
+        {"name":"[HR+] Boroughman's Decorative Tassles (For Dendra Pauldrons)","group":"cw-boroughtassles"},
+        {"name":"[HR+] Boroughman's Decorative Tassles","group":"cw-boroughtassles"},
+        {"name":"[MR3] Pale Red Shoulder Pturges (For Dendra Pauldrons)","group":"cw-shpteruges"},
         {"name":"[MR3] Pale Red Shoulder Pturges","group":"cw-shpteruges"},
+        {"name":"[MR3] Pale Red Shoulder Tassels","group":"cw-shtassels"},
+        {"name":"[LR3] Brown Shoulder Pturges","group":"cw-shpteruges"},
+        {"name":"[LR3] Brown Shoulder Tassels","group":"cw-shtassels"},
+        {"name":"[MR3] Officer's Split Hauberk","group":"cw-hamata"},
+        {"name":"[MR+] Full Sleeve Hamata","group":"cw-hamata"},
+        {"name":"Red Strings","group":"cw-hamatastrings"},
+        {"name":"Yellow Strings","group":"cw-hamatastrings"},
         {"name":"[LR3] Maille Hamata+","group":"cw-hamata"},
-        {"name":"[LR3] Maille Hamata+ [ALT]","group":"cw-hamata"},
         {"name":"[MR3] Dendra Pauldrons","plate":2}
       ]},
-      {"section":"4. CHEST ARMOR & ACCESSORIES","notes":["THE SCALES ON THE 'SCALED LINOTHORAX' ARE DECORATIVE. THEY HAVE NO ADDITIONAL PROTECTION"], "items": [
-        {"name":"[LR2] Linothorax+ (YELLOW)","group":"cw-linothorax","plate":0,"piece":"linothorax"},
-        {"name":"[LR2] Linothorax+ (BLUE)","group":"cw-linothorax","default":true,"plate":0,"piece":"linothorax"},
-        {"name":"[LR2] Linothorax w⁄ Hamata Collar+ (YELLOW)","group":"cw-linothorax","plate":0,"piece":"linothorax"},
-        {"name":"[LR2] Linothorax 2⁄ Hamata Collar+ (BLUE)","group":"cw-linothorax","plate":0,"piece":"linothorax"},
-        {"name":"[LR2] Scaled Linothorax+ (YELLOW)","group":"cw-linothorax","plate":2,"piece":"linothorax"},
-        {"name":"[LR2] Scaled Linothorax+ (BLUE)","group":"cw-linothorax","plate":2,"piece":"linothorax"},
-        {"name":"[LR2] Scaled Linothorax w⁄ Hamata Collar+ (YELLOW)","group":"cw-linothorax","plate":2,"piece":"linothorax"},
-        {"name":"[LR2] Scaled Linothorax w⁄ Hamata Collar+ (BLUE)","group":"cw-linothorax","plate":2,"piece":"linothorax"},
-        {"name":"[LR2] Scaled Linothorax w⁄ Hamata Collar+ (BLUE) [ALT]","group":"cw-linothorax","plate":2,"piece":"linothorax"},
-        {"name":"[LR3] Brown Tassels+","group":"cw-tassels"},
+      {"section":"4. CHEST ARMOR & ACCESSORIES", "items": [
+        {"name":"[LR2] Linothorax+ (YELLOW)","group":"cw-linothorax"},
+        {"name":"[LR2] Linothorax+ (BLUE)","group":"cw-linothorax"},
+        {"name":"[LR2] Scaled Linothorax+ (YELLOW)","group":"cw-linothorax"},
+        {"name":"[LR2] Scaled Linothorax+ (BLUE)","group":"cw-linothorax"},
+        {"name":"[LR2] Scaled Linothorax w⁄ Hamata Collar+ (YELLOW)","group":"cw-linothorax"},
+        {"name":"[LR2] Scaled Linothorax w⁄ Hamata Collar+ (BLUE)","group":"cw-linothorax"},
+        {"name":"[HR] Boroughman's Pturges","group":"cw-pteruges"},
+        {"name":"[MR3] Pale Red Pteruges+","group":"cw-pteruges"},
         {"name":"[MR3] Pale Red Tassels+","group":"cw-tassels"},
         {"name":"[LR3] Brown Pteruges+","group":"cw-pteruges"},
-        {"name":"[MR3] Pale Red Pteruges+","group":"cw-pteruges"},
+        {"name":"[LR3] Brown Tassels+","group":"cw-tassels"},
+        {"name":"[MR1] Triple-Disc Breastplate [ALT]","group":"cw-bodyarmor","plate":1},
         {"name":"[MR1] Triple-Disc Breastplate","group":"cw-bodyarmor","plate":1},
         {"name":"[MR2] Triple-Disc Breastplate","group":"cw-bodyarmor","plate":1},
         {"name":"[MR3] Musculata Cuirass","group":"cw-bodyarmor","plate":1,"piece":"musculata"},
         {"name":"[MR2] Hinterlands Scale Vest","group":"cw-bodyarmor","plate":2},
-        {"name":"[LR3] Hamata Maille Collar [ALT]","group":"cw-collar"},
-        {"name":"[LR3] Hamata Maille Collar","group":"cw-collar"},
-        {"name":"[HR2] Dendra Panoply Besagews","plate":1},
-        {"name":"[MR2] Hinterlands Scale Coif","plate":1}
+        {"name":"[LR3] Hamata Maille Collar"},
+        {"name":"[MR2+] Hamata Scale Coif","plate":1},
+        {"name":"[HR2] Dendra Panoply Besagews","group":"cw-besagews","plate":1},
+        {"name":"[HR1] Dendra Panoply Besagews","group":"cw-besagews","plate":1},
+        {"name":"[MR⁄HR] Hinterlands Scale Coif","plate":1}
       ]},
       {"section":"3. BELT & SASH", "items": [
         {"name":"Watchman's Sash","default":true},
-        {"name":"Baldric Belt+","default":true}
+        {"name":"Baldric Belt+","default":true},
+        {"name":"[HR+] Hinterlands Style Belt","group":"cw-hbelt"},
+        {"name":"[MR+] Hinterlands Style Belt","group":"cw-hbelt"},
+        {"name":"[LR] Hinterlands Style Belt","group":"cw-hbelt"}
       ]},
       {"section":"1. OUTERWEAR", "items": [
         {"name":"Oil-slick Raincloak","group":"cw-raincloak"},
@@ -389,36 +401,41 @@
         {"name":"Red Leg Wraps","group":"cw-legwraps","default":true},
         {"name":"Blue Leg Wraps","group":"cw-legwraps"},
         {"name":"Caligae With Socks","group":"cw-caligae","default":true},
+        {"name":"[MR+] Hinterland Style Officer's Boots.","group":"cw-caligae"},
+        {"name":"Bloused Trousers For Legwraps","group":"cw-trousers"},
         {"name":"Caligae","group":"cw-caligae"}
       ]},
       {"section":"6. LESSER LEG ARMOR", "items": [
         {"name":"[MR2] Dendra Panoply Greaves","plate":2},
-        {"name":"[HR] Maille w⁄ Rondel Poleyns","plate":1}
+        {"name":"[HR] Maille w⁄ Rondel Poleyns","plate":1},
+        {"name":"[HR] Officer's Poleyns","plate":2}
       ]},
       {"section":"4. GARMENT DROPDOWNS", "items": [
-        {"name":"Plain Linen Tunic-","group":"cw-tunic"},
-        {"name":"Universal Red Banded Tunic-","group":"cw-tunic","default":true},
-        {"name":"Ruriksfield Precinct Tunic-","group":"cw-tunic"},
+        {"name":"Plain Tunic","group":"cw-tunic"},
+        {"name":"Red Banded Tunic","group":"cw-tunic","default":true},
+        {"name":"Ruirksfield Precinct Tunic-","group":"cw-tunic"},
         {"name":"Westharbor Precinct Tunic-","group":"cw-tunic"},
         {"name":"Candlewick Precinct Tunic-","group":"cw-tunic"},
         {"name":"Jernyrow Precinct Tunic-","group":"cw-tunic"},
-        {"name":"Leohtric Square Precinct Tunic-","group":"cw-tunic"}
+        {"name":"Leothric Square Precinct Tunic-","group":"cw-tunic"}
       ]},
       {"section":"3. TORSO DROPDOWNS", "items": [
-        {"name":"[LR3] Maille Hamata-"},
-        {"name":"[LR2] Linothorax- (YELLOW)","group":"cw-linothorax","plate":0,"piece":"linothorax"},
-        {"name":"[LR2] Linothorax- (BLUE)","group":"cw-linothorax","default":true,"plate":0,"piece":"linothorax"},
-        {"name":"[LR3] Brown Tassels-","group":"cw-tassels"},
+        {"name":"[MR] Officer's Split Hauberk","group":"cw-hamata"},
+        {"name":"[LR3] Maille Hamata-","group":"cw-hamata"},
+        {"name":"[LR2] Linothorax- (YELLOW)","group":"cw-linothorax"},
+        {"name":"[LR2] Linothorax- (BLUE)","group":"cw-linothorax"},
+        {"name":"[HR] Boroughman's Pturges","group":"cw-pteruges"},
+        {"name":"MR3] Pale Red Pteruges-","group":"cw-pteruges"},
         {"name":"[MR3] Pale Red Tassels-","group":"cw-tassels"},
         {"name":"[LR3] Brown Pteruges-","group":"cw-pteruges"},
-        {"name":"MR3] Pale Red Pteruges-","group":"cw-pteruges"},
+        {"name":"[LR3] Brown Tassels-","group":"cw-tassels"},
         {"name":"[MR3] Musculata Cuirass-","plate":1,"piece":"musculata"}
       ]},
       {"section":"2. BELT & SASH DROPDOWNS", "items": [
-        {"name":"Baldric Belt-","default":true}
-      ]},
-      {"section":"1. OUTERWEAR DROPDOWNS", "items": [
-
+        {"name":"Baldric Belt-","default":true},
+        {"name":"[HR+] Hinterlands Style Belt","group":"cw-hbelt"},
+        {"name":"[MR+] Hinterlands Style Belt","group":"cw-hbelt"},
+        {"name":"[LR] Hinterlands Style Belt","group":"cw-hbelt"}
       ]}
     ]
   },
