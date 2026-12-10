@@ -24,6 +24,20 @@ export function itemRow(item, { type = "checkbox", groupName, checked, onChange 
   if (item.needs) lbl.append(el("span", { className: "note", textContent: `Only with the ${titleCase(item.needs)}` }));
   const row = el("label", { className: "row" }, input, thumb, lbl);
   row.dataset.id = item.id;
+  if (type === "radio") {
+    // Clicking the pick that's already on takes it off (radios can't normally be unticked), and "None" lights up.
+    const untick = () => {
+      input.checked = false;
+      const none = document.getElementById(`${groupName}-none`.replace(/[^\w-]/g, "_"));
+      if (none) none.checked = true;
+      onChange(false);
+    };
+    let wasOn = false;
+    row.addEventListener("pointerdown", () => { wasOn = input.checked; });
+    row.addEventListener("pointercancel", () => { wasOn = false; });
+    input.addEventListener("click", () => { if (wasOn) { wasOn = false; untick(); } });
+    input.addEventListener("keydown", e => { if (e.key === " " && input.checked) { e.preventDefault(); untick(); } });
+  }
   return row;
 }
 
