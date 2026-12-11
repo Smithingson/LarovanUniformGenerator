@@ -46,7 +46,7 @@
             <button id="tab-shirt" type="button" aria-pressed="true" data-file="shirt" title="Pick items for the shirt (torso and arms)">Shirt</button>
             <button id="tab-pants" type="button" aria-pressed="false" data-file="pants" title="Pick items for the pants (legs and lower torso)">Pants</button>
           </div>
-          <span class="tally"><span class="count" id="count" role="status">Loading layers…</span> <button class="link" id="clear" type="button" title="Untick every generator item on both the shirt and the pants. Your own PNGs stay.">Clear all</button> <button class="link" id="defaults" type="button" title="Replace the outfit with the branch's default uniform on both the shirt and the pants. Your own PNGs stay.">Use defaults</button></span>
+          <span class="tally"><span class="count" id="count" role="status">Loading layers…</span> <button class="save alt" id="clear" type="button" title="Untick every generator item on both the shirt and the pants. Your own PNGs stay.">Clear all</button> <button class="link" id="defaults" type="button" title="Replace the outfit with the branch's default uniform on both the shirt and the pants. Your own PNGs stay.">Use defaults</button></span>
         </div>
       </div>
       <p class="warn" id="warn" aria-live="polite" hidden></p>
@@ -58,6 +58,7 @@
           <label class="skin" for="skin" title="Skin color shown behind the clothes in the showcase. Type a hex code like #EAB892.">Skin <input id="skin" type="text" value="#EAB892" maxlength="7" spellcheck="false" autocomplete="off"></label>
           <button class="save alt" id="save-sc" type="button" disabled title="Save the front, back and side showcase of this outfit as a PNG">Download showcase</button>
         </div>
+        <div class="swatches" id="swatches" role="group" aria-label="Skin colours"></div>
       </div>
       <div id="mine"></div>
       <ol class="steps">

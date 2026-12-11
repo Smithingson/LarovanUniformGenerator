@@ -44,13 +44,37 @@ async function start() {
   }
   outfit = new Outfit(catalog);
   $("branches").replaceChildren(...branchButtons(catalog.branches, setBranch));
-  setBranch(catalog.branches[0].name, { defaults: true });
+  const saved = recall();
+  if (saved) {
+    for (const g of GARMENTS) {
+      const keys = new Set(saved.on?.[g] || []);
+      for (const l of catalog.garments[g].items) if (keys.has(itemKey(l))) outfit.on[g].add(l.id);
+    }
+    if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(saved.skin)) { view.skin = saved.skin; $("skin").value = saved.skin; markSwatch(); }
+  }
+  setBranch(catalog.branches.some(b => b.name === saved?.branch) ? saved.branch : catalog.branches[0].name, { defaults: !saved });
+  if (GARMENTS.includes(saved?.garment)) setGarment(saved.garment);
   await ensure(needed());
   ready = true;
   if (!dropBrokenItems()) renderList();
   await refresh();
   setDownloads(true);
   prefetch();
+}
+
+// ---- Remembering the outfit ----------------------------------------------------------------------------
+// Ticked items (by branch, section and name, so they survive Drive updates), skin colour, garment and branch are
+// kept in this browser, so a refresh carries on where the player left off. The player's own PNGs aren't kept.
+const SAVE_KEY = `outfit:${location.pathname}`;      // both generators share one site, so one key each
+const itemKey = l => `${l.branch}|${l.section}|${l.name}`;
+function remember() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ garment: view.garment, branch: view.branch, skin: view.skin,
+      on: Object.fromEntries(GARMENTS.map(g => [g, catalog.garments[g].items.filter(l => outfit.isOn(l)).map(itemKey)])) }));
+  } catch { /* storage full or blocked: nothing kept, the page still works */ }
+}
+function recall() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return null; }
 }
 
 // Everything drawing needs right now: the branch's frames and card, and every ticked layer of both garments.
@@ -127,6 +151,7 @@ const frameImage = g => images.get(branchOf(view.branch).frame[g]);
 // The returned promise resolves after that redraw, so downloads can wait for it.
 async function refresh() {
   if (!ready) return;
+  remember();
   const g = view.garment;
   showStatus();
   updateCounts(document, id => outfit.on[g].has(id));
@@ -299,11 +324,21 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--head-h", 
 $("defaults").addEventListener("click", () => { if (!outfit) return; outfit.useDefaults(view.branch); renderList(); refresh(); });
 $("clear").addEventListener("click", () => { if (!outfit) return; outfit.clearItems(); renderList(); refresh(); });
 
+// Skin swatches: a click fills the hex box, which does the rest. The matching swatch shows as picked.
+const markSwatch = () => document.querySelectorAll("#swatches button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.skin.toLowerCase() === view.skin.toLowerCase())));
+$("swatches").replaceChildren(...SHOWCASE.skinSwatches.map(c => Object.assign(document.createElement("button"), { type: "button", title: c, ariaLabel: `Skin ${c}` })));
+document.querySelectorAll("#swatches button").forEach((b, i) => {
+  b.dataset.skin = SHOWCASE.skinSwatches[i];
+  b.style.setProperty("--c", b.dataset.skin);
+  b.addEventListener("click", () => { $("skin").value = b.dataset.skin; $("skin").dispatchEvent(new Event("input")); });
+});
+markSwatch();
+
 $("skin").addEventListener("input", e => {
   const v = e.target.value.trim().replace(/^#?/, "#");
   const ok = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
   e.target.setAttribute("aria-invalid", String(!ok));
-  if (ok) { view.skin = v; showShowcase(); }
+  if (ok) { view.skin = v; showShowcase(); markSwatch(); if (ready) remember(); }
 });
 
 $("save").addEventListener("click", async () => {

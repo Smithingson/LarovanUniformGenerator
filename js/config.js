@@ -28,4 +28,7 @@ export const SHOWCASE = {
   // Pants are drawn first, then the shirt over them.
   order: ["pants", "shirt"],
   skinDefault: "#EAB892",
+  // Quick picks under the showcase (Roblox body colours).
+  skinSwatches: ["#5A4C42", "#7C5C46", "#AF9483", "#CC8E69", "#EAB892", "#564236", "#694028", "#BC9B5D", "#C7AC78", "#D7C59A",
+    "#957977", "#A34B4B", "#DA867A", "#7C9C6B", "#A1C48C"],
 };
